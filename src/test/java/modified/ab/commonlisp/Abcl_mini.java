@@ -1,15 +1,11 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package modified.ab.commonlisp;
 
-import io.github.shlisp.objects.Readtable;
 import java.io.PushbackReader;
 import java.io.StringReader;
 import java.io.StringWriter;
 import java.util.List;
-import io.github.shlisp.objects.IPushbackReaderImpl;
+import modified.ab.objects.IPushbackReaderImpl;
+import modified.ab.objects.Readtable;
 import modified.ab.util.TinyLispString;
 import modified.ab.util.ILocation;
 import modified.ab.util.LineNumber;
@@ -18,7 +14,7 @@ import modified.ab.util.PVector;
 
 /**
  *
- * @author henmi
+ * @author hemmi
  */
 public class Abcl_mini {
 

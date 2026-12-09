@@ -33,7 +33,7 @@
 
 package modified.ab.commonlisp;
 
-import io.github.shlisp.objects.Readtable;
+import modified.ab.objects.Readtable;
 
 /**
  *

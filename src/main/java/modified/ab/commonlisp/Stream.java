@@ -34,9 +34,6 @@
 package modified.ab.commonlisp;
 
 
-import io.github.shlisp.objects.Readtable;
-import io.github.shlisp.objects.IPushbackReader;
-
 import static modified.ab.commonlisp.Lisp.ierror;
 import static modified.ab.commonlisp.Lisp.serror;
 import static modified.ab.commonlisp.Lisp.NIL;
@@ -53,6 +50,8 @@ import modified.ab.util.ABConsUtil;
 import java.io.IOException;
 import java.math.BigInteger;
 import java.util.BitSet;
+import modified.ab.objects.IPushbackReader;
+import modified.ab.objects.Readtable;
 
 /**
  *

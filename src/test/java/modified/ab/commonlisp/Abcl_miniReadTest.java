@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/UnitTests/JUnit4TestClass.java to edit this template
- */
 package modified.ab.commonlisp;
 
 import java.io.StringReader;
@@ -492,5 +488,117 @@ public class Abcl_miniReadTest {
         assertEquals(":nil", qualifiedName);
     }
 
+    @Test
+    public void testReadFrom55() {
+
+        StringReader sr = new StringReader("#\\Newline");
+
+        Object real = Abcl_mini.readFromString(sr);
+
+        if (real instanceof ABLispCharacter ch) {
+            assertEquals(10, ch.getCodepoint());
+        } else {
+            fail();
+        }
+    }
+
+    @Test
+    public void testReadFrom56() {
+
+        StringReader sr = new StringReader("#\\Space");
+
+        Object real = Abcl_mini.readFromString(sr);
+
+        if (real instanceof ABLispCharacter ch) {
+            assertEquals(32, ch.getCodepoint());
+        } else {
+            fail();
+        }
+    }
+
+    @Test
+    public void testReadFrom57() {
+
+        StringReader sr = new StringReader("#\\Rubout");
+
+        Object real = Abcl_mini.readFromString(sr);
+
+        if (real instanceof ABLispCharacter ch) {
+            assertEquals(127, ch.getCodepoint());
+        } else {
+            fail();
+        }
+    }
+
+    @Test
+    public void testReadFrom58() {
+
+        StringReader sr = new StringReader("#\\Page");
+
+        Object real = Abcl_mini.readFromString(sr);
+
+        if (real instanceof ABLispCharacter ch) {
+            assertEquals(12, ch.getCodepoint());
+        } else {
+            fail();
+        }
+    }
+
+    @Test
+    public void testReadFrom59() {
+
+        StringReader sr = new StringReader("#\\Tab");
+
+        Object real = Abcl_mini.readFromString(sr);
+
+        if (real instanceof ABLispCharacter ch) {
+            assertEquals(9, ch.getCodepoint());
+        } else {
+            fail();
+        }
+    }
+    
+    @Test
+    public void testReadFrom60() {
+
+        StringReader sr = new StringReader("#\\Backspace");
+
+        Object real = Abcl_mini.readFromString(sr);
+
+        if (real instanceof ABLispCharacter ch) {
+            assertEquals(8, ch.getCodepoint());
+        } else {
+            fail();
+        }
+    }
+
+
+    @Test
+    public void testReadFrom61() {
+
+        StringReader sr = new StringReader("#\\Return");
+
+        Object real = Abcl_mini.readFromString(sr);
+
+        if (real instanceof ABLispCharacter ch) {
+            assertEquals(13, ch.getCodepoint());
+        } else {
+            fail();
+        }
+    }
+
+    @Test
+    public void testReadFrom62() {
+
+        StringReader sr = new StringReader("#\\Linefeed");
+
+        Object real = Abcl_mini.readFromString(sr);
+
+        if (real instanceof ABLispCharacter ch) {
+            assertEquals(10, ch.getCodepoint());
+        } else {
+            fail();
+        }
+    }
 
 }

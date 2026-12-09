@@ -77,10 +77,6 @@ public final class ABLispCharacter extends LispObject {
     }
 
     public static final char toUpperCase(char c) {
-        /*
-    if (c < 128)
-      return UPPER_CASE_CHARS[c];
-         */
         return Character.toUpperCase(c);
     }
 
@@ -92,11 +88,27 @@ public final class ABLispCharacter extends LispObject {
         return new ABLispCharacter(codePoint);
     }
 
-    static Map<String, ABLispCharacter> namedToChar = new HashMap<>();
+    static Map<String, ABLispCharacter> NAMED_TO_CHAR = new HashMap<>();
 
+    static {
+        NAMED_TO_CHAR.put("newline", new ABLispCharacter(10));
+        
+        NAMED_TO_CHAR.put("space", new ABLispCharacter(0x20));
+        NAMED_TO_CHAR.put("rubout", new ABLispCharacter(127));
+        NAMED_TO_CHAR.put("page", new ABLispCharacter(12));
+
+        NAMED_TO_CHAR.put("tab", new ABLispCharacter(9));
+        NAMED_TO_CHAR.put("backspace", new ABLispCharacter(8));
+        NAMED_TO_CHAR.put("return", new ABLispCharacter(13));
+        NAMED_TO_CHAR.put("linefeed", new ABLispCharacter(10));
+
+    }
+    
+    
+    
     public static final int nameToChar(String s) {
         String lower = s.toLowerCase();
-        ABLispCharacter lc = namedToChar.get(lower);
+        ABLispCharacter lc = NAMED_TO_CHAR.get(lower);
         if (lc != null) {
             return lc.value;
         }

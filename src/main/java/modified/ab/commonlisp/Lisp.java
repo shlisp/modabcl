@@ -45,14 +45,14 @@ public class Lisp {
 
     public static final ABPackage PACKAGE_KEYWORD  = Packages.createPackage("KEYWORD", 1024);
 
-  public static final ABSymbol NIL =        ABNil.NIL;
-  public static final ABSymbol T =        new ABSymbol("T");
+    public static final ABSymbol NIL =        ABNil.NIL;
+    public static final ABSymbol T =        new ABSymbol("T");
 
     public static final LispObject error(ABCondition condition) {
    
-        if (  condition instanceof          EndOfFile) {
+        if (condition instanceof EndOfFile) {
             
-            throw new ParserException(  "End of file"       );
+            throw new ParserException( "End of file" );
         }
    
         throw new ParserException(     condition.getMessage()        );
@@ -71,7 +71,6 @@ public class Lisp {
     public static final ABSymbol internSpecial(String name, ABPackage pkg,
             LispObject value) {
         ABSymbol symbol = pkg.intern(name);
-   //     symbol.setSpecial(true);
         symbol.setSymbolValue(value);
         return symbol;
     }

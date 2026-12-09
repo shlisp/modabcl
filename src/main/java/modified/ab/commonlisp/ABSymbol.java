@@ -55,7 +55,7 @@ public class ABSymbol extends LispObject implements ILocation {
 
     private final LineNumber _meta;
 
-    // 2026-11-08 pkg::name と書いた時 true（shlisp3 が、export していない名前を使ってよいかを見る）
+    // 2026-11-08 pkg::name と書いた時 true（SILVER-HAIRED-LISP が、export していない名前を使ってよいかを見る）
     private final boolean doubleColon;
 
     // Construct an uninterned symbol.
@@ -159,8 +159,8 @@ public class ABSymbol extends LispObject implements ILocation {
 
     public final ABPackage getPackage() {
 
-        if (pkg instanceof ABPackage) {
-            return (ABPackage) pkg;
+        if (pkg instanceof ABPackage apkg) {
+            return apkg;
         }
         return null;
     }
@@ -232,18 +232,15 @@ public class ABSymbol extends LispObject implements ILocation {
             = PACKAGE_CL.addInternalSymbol("unquote");
 
     public static final ABSymbol UNQUOTE_SPLICE
-//            = PACKAGE_SYS.addInternalSymbol("unquote-splice");
             = PACKAGE_CL.addInternalSymbol("unquote-splice");
     
     
 
     public static final ABSymbol QUOTE
             = PACKAGE_SYS.addInternalSymbol("quote");
-  //          = PACKAGE_SYS.addInternalSymbol("QUOTE");
 
     public static final ABSymbol FUNCTION
             = PACKAGE_SYS.addInternalSymbol("function");
-    //           = PACKAGE_CL.addInternalSymbol("function");
 
     public static final ABSymbol ERROR
             = PACKAGE_CL.addExternalSymbol("ERROR");
@@ -254,6 +251,7 @@ public class ABSymbol extends LispObject implements ILocation {
     public static final ABSymbol SHORT_FLOAT = PACKAGE_CL.addExternalSymbol("SHORT-FLOAT");
 
     // --------------   V add V  ----------------
+
     public static final ABSymbol LIST
             = PACKAGE_CL.addExternalSymbol("LIST");
 
@@ -273,5 +271,9 @@ public class ABSymbol extends LispObject implements ILocation {
             = PACKAGE_KEYWORD.addInternalSymbol("END_COLUMN");
     
     
+//    public static final ABSymbol METHOD_CALL
+//            = PACKAGE_KEYWORD.addInternalSymbol("%METHOD-CALL");
     
+    public static final ABSymbol LSP_EXP
+            = PACKAGE_KEYWORD.addInternalSymbol("%LSP-EXP");
 }

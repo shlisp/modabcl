@@ -5,10 +5,9 @@
 
     <groupId>io.github.shlisp</groupId>
     <artifactId>derived-abcl</artifactId>
-    <version>0.1.6</version>
+    <version>0.3.0</version>
 
     <name>derived-abcl</name>
-    <!-- FIXME change it to the project's website -->
     <url>https://github.com/shlisp</url>
 
     <properties>
@@ -24,13 +23,6 @@
             <artifactId>junit</artifactId>
             <version>4.13.2</version>
             <scope>test</scope>
-        </dependency>
-
-
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-api</artifactId>
-            <version>2.0.12</version>
         </dependency>
 
     </dependencies>
